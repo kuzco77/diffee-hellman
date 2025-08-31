@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diffie-Hellman Key Exchange Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Diffie-Hellman Key Exchange Demo</h1>
+        
+        <div class="demo-selector">
+            <button class="demo-btn active" data-demo="color">Color Mixing</button>
+            <button class="demo-btn" data-demo="small">Small Numbers</button>
+            <button class="demo-btn" data-demo="real">Real Implementation</button>
+        </div>
+
+        <!-- Color Demo -->
+        <div id="color-demo" class="demo-section active">
+            <h2>Color Mixing Demonstration</h2>
+            <div class="color-explanation">
+                <p>Imagine colors as numbers. Mixing colors is like mathematical operations that are easy to do but hard to reverse.</p>
+            </div>
+            
+            
+            <div class="color-demo-container">
+                <div class="demo-step" id="color-step-1">
+                    <h3>1. Public Parameters</h3>
+                    <div class="color-box" id="public-color">
+                        <div class="color-display"></div>
+                        <p>Public Base Color</p>
+                        <small>Known to everyone</small>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="color-step-2">
+                    <h3>2. Alice's Private Color</h3>
+                    <div class="color-box">
+                        <div class="color-display" id="alice-private"></div>
+                        <p>Alice's Private Color</p>
+                        <small>Secret - only Alice knows this</small>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="color-step-3">
+                    <h3>3. Bob's Private Color</h3>
+                    <div class="color-box">
+                        <div class="color-display" id="bob-private"></div>
+                        <p>Bob's Private Color</p>
+                        <small>Secret - only Bob knows this</small>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="color-step-4">
+                    <h3>4. Alice Creates Public Mix</h3>
+                    <div class="mix-demonstration">
+                        <div class="color-box small">
+                            <div class="color-display" id="public-color-copy1"></div>
+                            <p>Public Base</p>
+                        </div>
+                        <span class="plus">+</span>
+                        <div class="color-box small">
+                            <div class="color-display" id="alice-private-copy"></div>
+                            <p>Alice's Private</p>
+                        </div>
+                        <span class="equals">=</span>
+                        <div class="color-box">
+                            <div class="color-display" id="alice-public"></div>
+                            <p>Alice's Public Mix</p>
+                            <small>Shared publicly</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="color-step-5">
+                    <h3>5. Bob Creates Public Mix</h3>
+                    <div class="mix-demonstration">
+                        <div class="color-box small">
+                            <div class="color-display" id="public-color-copy2"></div>
+                            <p>Public Base</p>
+                        </div>
+                        <span class="plus">+</span>
+                        <div class="color-box small">
+                            <div class="color-display" id="bob-private-copy"></div>
+                            <p>Bob's Private</p>
+                        </div>
+                        <span class="equals">=</span>
+                        <div class="color-box">
+                            <div class="color-display" id="bob-public"></div>
+                            <p>Bob's Public Mix</p>
+                            <small>Shared publicly</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="color-step-6">
+                    <h3>6. Both Create the Same Secret</h3>
+                    <div class="participants">
+                        <div class="participant alice">
+                            <h4>Alice's Calculation</h4>
+                            <div class="mix-demonstration vertical">
+                                <div class="color-breakdown">
+                                    <div class="color-box tiny">
+                                        <div class="color-display" id="public-base-alice"></div>
+                                        <p>Base</p>
+                                    </div>
+                                    <span class="plus">+</span>
+                                    <div class="color-box tiny">
+                                        <div class="color-display" id="bob-private-alice"></div>
+                                        <p>Bob's Private</p>
+                                    </div>
+                                    <span class="plus">+</span>
+                                    <div class="color-box tiny">
+                                        <div class="color-display" id="alice-private-final"></div>
+                                        <p>Alice's Private</p>
+                                    </div>
+                                </div>
+                                <div class="equals-section">
+                                    <span class="equals">=</span>
+                                    <div class="color-box">
+                                        <div class="color-display" id="alice-shared"></div>
+                                        <p>Shared Secret</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="participant bob">
+                            <h4>Bob's Calculation</h4>
+                            <div class="mix-demonstration vertical">
+                                <div class="color-breakdown">
+                                    <div class="color-box tiny">
+                                        <div class="color-display" id="public-base-bob"></div>
+                                        <p>Base</p>
+                                    </div>
+                                    <span class="plus">+</span>
+                                    <div class="color-box tiny">
+                                        <div class="color-display" id="alice-private-bob"></div>
+                                        <p>Alice's Private</p>
+                                    </div>
+                                    <span class="plus">+</span>
+                                    <div class="color-box tiny">
+                                        <div class="color-display" id="bob-private-final"></div>
+                                        <p>Bob's Private</p>
+                                    </div>
+                                </div>
+                                <div class="equals-section">
+                                    <span class="equals">=</span>
+                                    <div class="color-box">
+                                        <div class="color-display" id="bob-shared"></div>
+                                        <p>Shared Secret</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="secret-match">
+                        <h4 id="color-secrets-match">✓ Both secrets match!</h4>
+                        <p>This demonstrates how: Base + Alice's Private + Bob's Private = Base + Bob's Private + Alice's Private</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Small Numbers Demo -->
+        <div id="small-demo" class="demo-section">
+            <h2>Small Numbers Demonstration</h2>
+            <div class="small-explanation">
+                <p>Using small prime numbers to show the mathematical steps clearly.</p>
+            </div>
+            
+            
+            <div class="math-container">
+                <div class="demo-step" id="small-step-1">
+                    <h3>1. Public Parameters (Known to Everyone)</h3>
+                    <div class="public-params">
+                        <div class="param-box">
+                            <span>Prime (p) = <span id="small-prime">23</span></span>
+                            <span>Generator (g) = <span id="small-generator">5</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="small-step-2">
+                    <h3>2. Alice Chooses Private Key</h3>
+                    <div class="step-calc">
+                        <p>Alice randomly selects: a = <span id="alice-private-num">6</span></p>
+                        <small>This remains secret - Alice never shares this value</small>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="small-step-3">
+                    <h3>3. Bob Chooses Private Key</h3>
+                    <div class="step-calc">
+                        <p>Bob randomly selects: b = <span id="bob-private-num">15</span></p>
+                        <small>This remains secret - Bob never shares this value</small>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="small-step-4">
+                    <h3>4. Alice Calculates Public Key</h3>
+                    <div class="step-calc">
+                        <p>A = g^a mod p</p>
+                        <p>A = <span id="alice-calc">5^6 mod 23 = 8</span></p>
+                        <small>Alice shares this public value</small>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="small-step-5">
+                    <h3>5. Bob Calculates Public Key</h3>
+                    <div class="step-calc">
+                        <p>B = g^b mod p</p>
+                        <p>B = <span id="bob-calc">5^15 mod 23 = 19</span></p>
+                        <small>Bob shares this public value</small>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="small-step-6">
+                    <h3>6. Exchange Public Keys</h3>
+                    <div class="key-exchange">
+                        <div class="exchange-arrow">
+                            <div class="participant-name">Alice</div>
+                            <div class="key-value">A = <span id="alice-public-display">8</span></div>
+                            <div class="arrow">→</div>
+                            <div class="participant-name">Bob</div>
+                        </div>
+                        <div class="exchange-arrow">
+                            <div class="participant-name">Bob</div>
+                            <div class="key-value">B = <span id="bob-public-display">19</span></div>
+                            <div class="arrow">→</div>
+                            <div class="participant-name">Alice</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="small-step-7">
+                    <h3>7. Both Calculate Shared Secret</h3>
+                    <div class="calculation-steps">
+                        <div class="participant-calc alice">
+                            <h4>Alice's Calculation</h4>
+                            <div class="step-calc">
+                                <p>s = B^a mod p</p>
+                                <p>s = <span id="alice-shared-calc">19^6 mod 23 = 2</span></p>
+                            </div>
+                        </div>
+
+                        <div class="participant-calc bob">
+                            <h4>Bob's Calculation</h4>
+                            <div class="step-calc">
+                                <p>s = A^b mod p</p>
+                                <p>s = <span id="bob-shared-calc">8^15 mod 23 = 2</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="small-step-8">
+                    <h3>8. Verification: Secrets Match!</h3>
+                    <div class="shared-secret">
+                        <h4>Shared Secret: <span id="shared-secret">2</span></h4>
+                        <p>Both Alice and Bob now have the same secret number!</p>
+                        <small>They can use this as an encryption key for secure communication</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real Implementation Demo -->
+        <div id="real-demo" class="demo-section">
+            <h2>Real-World Implementation</h2>
+            <div class="real-explanation">
+                <p>Using cryptographically secure parameters similar to those used in actual systems.</p>
+            </div>
+            
+            
+            <div class="real-container">
+                <div class="demo-step" id="real-step-1">
+                    <h3>1. Cryptographic Parameters (RFC 3526 - 1536-bit MODP Group)</h3>
+                    <div class="real-params">
+                        <div class="param-display">
+                            <div class="param-item">
+                                <label>Prime (p) - 1536 bits:</label>
+                                <textarea id="real-prime" readonly></textarea>
+                            </div>
+                            <div class="param-item">
+                                <label>Generator (g):</label>
+                                <span id="real-generator">2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="real-step-2">
+                    <h3>2. Alice Generates Private Key</h3>
+                    <div class="real-participant single">
+                        <div class="real-step">
+                            <label>Alice's Private Key (a) - 384 bits:</label>
+                            <textarea id="alice-real-private" readonly></textarea>
+                            <small>Randomly generated, kept secret</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="real-step-3">
+                    <h3>3. Bob Generates Private Key</h3>
+                    <div class="real-participant single">
+                        <div class="real-step">
+                            <label>Bob's Private Key (b) - 384 bits:</label>
+                            <textarea id="bob-real-private" readonly></textarea>
+                            <small>Randomly generated, kept secret</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="real-step-4">
+                    <h3>4. Alice Calculates Public Key</h3>
+                    <div class="real-participant single">
+                        <div class="real-step">
+                            <label>Alice's Public Key (A = g^a mod p):</label>
+                            <textarea id="alice-real-public" readonly></textarea>
+                            <small>Computed using modular exponentiation</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="real-step-5">
+                    <h3>5. Bob Calculates Public Key</h3>
+                    <div class="real-participant single">
+                        <div class="real-step">
+                            <label>Bob's Public Key (B = g^b mod p):</label>
+                            <textarea id="bob-real-public" readonly></textarea>
+                            <small>Computed using modular exponentiation</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="real-step-6">
+                    <h3>6. Both Calculate Shared Secret</h3>
+                    <div class="real-exchange">
+                        <div class="real-participant alice">
+                            <h4>Alice</h4>
+                            <div class="real-step">
+                                <label>Shared Secret (s = B^a mod p):</label>
+                                <textarea id="alice-real-shared" readonly></textarea>
+                            </div>
+                        </div>
+
+                        <div class="real-participant bob">
+                            <h4>Bob</h4>
+                            <div class="real-step">
+                                <label>Shared Secret (s = A^b mod p):</label>
+                                <textarea id="bob-real-shared" readonly></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-step hidden" id="real-step-7">
+                    <h3>7. Verification: Secure Communication Established</h3>
+                    <div class="verification">
+                        <div class="verification-result">
+                            <p>Secrets match: <span id="secrets-match">✓ Yes</span></p>
+                            <p>Both parties now share a 1536-bit secret that can be used for:</p>
+                            <ul>
+                                <li>Symmetric encryption keys</li>
+                                <li>Message authentication codes</li>
+                                <li>Secure communication channels</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Navigation -->
+    <div class="bottom-navigation">
+        <div class="step-controls active" id="color-controls">
+            <div class="step-indicator">
+                <span id="color-step-current">1</span> / <span id="color-step-total">6</span>
+            </div>
+            <div class="step-navigation">
+                <button id="color-prev" class="nav-btn" disabled>Previous</button>
+                <button id="color-next" class="nav-btn">Next</button>
+                <button id="color-reset" class="reset-btn">Reset</button>
+            </div>
+        </div>
+
+        <div class="step-controls" id="small-controls">
+            <div class="step-indicator">
+                <span id="small-step-current">1</span> / <span id="small-step-total">8</span>
+            </div>
+            <div class="step-navigation">
+                <button id="small-prev" class="nav-btn" disabled>Previous</button>
+                <button id="small-next" class="nav-btn">Next</button>
+                <button id="small-reset" class="reset-btn">Reset</button>
+            </div>
+        </div>
+
+        <div class="step-controls" id="real-controls">
+            <div class="step-indicator">
+                <span id="real-step-current">1</span> / <span id="real-step-total">7</span>
+            </div>
+            <div class="step-navigation">
+                <button id="real-prev" class="nav-btn" disabled>Previous</button>
+                <button id="real-next" class="nav-btn">Next</button>
+                <button id="real-reset" class="reset-btn">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
